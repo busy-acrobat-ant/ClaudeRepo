@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Extraction_Hour__c</fullName>
+    <description>Ora di estrazione normalizzata (minuti e secondi azzerati, in GMT). Usata per raggruppare tutti i limiti dello stesso ciclo orario.</description>
+    <label>Extraction Hour</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>DateTime</type>
+</CustomField>
