@@ -32,6 +32,39 @@ private class LimitAlertConfigControllerTest {
     }
 
     @IsTest
+    static void testGetLimitTypesReturnsDistinctSortedValues() {
+        Datetime now = Datetime.now();
+        insert new List<Limits__c>{
+            new Limits__c(
+                Limit_Type__c = 'DailyApiRequests',
+                Unique_Key__c = 'DailyApiRequests_' + now.formatGmt('yyyyMMddHH'),
+                Max__c = 15000, Remaining__c = 14000,
+                Extraction_Datetime__c = now, Extraction_Hour__c = now,
+                Status__c = 'Success', Source__c = 'REST /limits'
+            ),
+            new Limits__c(
+                Limit_Type__c = 'DailyBulkApiRequests',
+                Unique_Key__c = 'DailyBulkApiRequests_' + now.formatGmt('yyyyMMddHH'),
+                Max__c = 5000, Remaining__c = 5000,
+                Extraction_Datetime__c = now, Extraction_Hour__c = now,
+                Status__c = 'Success', Source__c = 'REST /limits'
+            )
+        };
+
+        List<String> types = LimitAlertConfigController.getLimitTypes();
+
+        System.assertEquals(2, types.size(), 'Two distinct limit types should be returned');
+        System.assertEquals('DailyApiRequests', types[0]);
+        System.assertEquals('DailyBulkApiRequests', types[1]);
+    }
+
+    @IsTest
+    static void testGetLimitTypesReturnsEmptyWhenNoSnapshots() {
+        List<String> types = LimitAlertConfigController.getLimitTypes();
+        System.assertEquals(0, types.size(), 'Empty list when no Limits__c records exist');
+    }
+
+    @IsTest
     static void testDeleteAlertRemovesRecord() {
         Id alertId = [SELECT Id FROM Limit_Alert__c LIMIT 1].Id;
 

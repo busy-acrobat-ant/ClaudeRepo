@@ -35,14 +35,28 @@
                 </header>
                 <div class="slds-modal__content slds-p-around_medium">
                     <lightning-record-edit-form
-                        object-api-name="Limit_Alert__c"
+                        object-api-name="devplay__Limit_Alert__c"
                         record-id={selectedRecordId}
-                        onsuccess={handleSaveSuccess}>
+                        onsuccess={handleSaveSuccess}
+                        onsubmit={handleSubmit}>
                         <lightning-messages></lightning-messages>
-                        <lightning-input-field field-name="Limit_Type__c"></lightning-input-field>
-                        <lightning-input-field field-name="Threshold_Percentage__c"></lightning-input-field>
-                        <lightning-input-field field-name="Contact_Email__c"></lightning-input-field>
-                        <lightning-input-field field-name="Is_Active__c"></lightning-input-field>
+                        <lightning-combobox
+                            name="limitType"
+                            label="Limit Type"
+                            value={selectedLimitType}
+                            placeholder="Select a limit type..."
+                            options={limitTypeOptions}
+                            onchange={handleLimitTypeChange}
+                            required>
+                        </lightning-combobox>
+                        <template lwc:if={noLimitTypes}>
+                            <p class="slds-text-color_weak slds-text-body_small slds-m-bottom_small">
+                                No snapshots found yet — run the hourly snapshot job first.
+                            </p>
+                        </template>
+                        <lightning-input-field field-name="devplay__Threshold_Percentage__c"></lightning-input-field>
+                        <lightning-input-field field-name="devplay__Contact_Email__c"></lightning-input-field>
+                        <lightning-input-field field-name="devplay__Is_Active__c"></lightning-input-field>
                         <div class="slds-m-top_medium">
                             <lightning-button label="Cancel" onclick={handleCancel}></lightning-button>
                             <lightning-button
