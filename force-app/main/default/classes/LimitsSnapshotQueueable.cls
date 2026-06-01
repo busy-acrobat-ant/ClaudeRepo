@@ -43,6 +43,7 @@ public with sharing class LimitsSnapshotQueueable implements Queueable, Database
                 List<Limits__c> records = buildRecords(res.getBody(), extractionDatetime, extractionHour, hourKey);
                 if (!records.isEmpty()) {
                     upsert records Unique_Key__c;
+                    LimitsAlertService.checkAndSendAlerts(records);
                 }
             } else {
                 System.debug(LoggingLevel.ERROR, 'Limits callout HTTP error: ' + res.getStatusCode() + ' ' + res.getStatus());
