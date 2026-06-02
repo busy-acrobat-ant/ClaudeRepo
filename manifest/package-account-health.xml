@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types>
+        <members>AccountHealthController</members>
+        <members>AccountHealthControllerTest</members>
+        <members>AccountHealthTriggerHandler</members>
+        <members>AccountHealthTriggerHandlerTest</members>
+        <name>ApexClass</name>
+    </types>
+    <types>
+        <members>AccountHealthTrigger</members>
+        <name>ApexTrigger</name>
+    </types>
+    <types>
+        <members>Account.Health_Rating__c</members>
+        <members>Account.Health_Rating_Last_Evaluated__c</members>
+        <name>CustomField</name>
+    </types>
+    <types>
+        <members>accountHealthIndicator</members>
+        <name>LightningComponentBundle</name>
+    </types>
+    <version>66.0</version>
+</Package>
