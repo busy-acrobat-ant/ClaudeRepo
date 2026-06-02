@@ -1,0 +1,30 @@
+<template>
+    <lightning-card title="Account Health" icon-name="standard:account">
+        <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+            <template lwc:if={isLoading}>
+                <lightning-spinner alternative-text="Loading Health Rating" size="small"></lightning-spinner>
+            </template>
+            <template lwc:elseif={hasError}>
+                <div class="slds-text-color_error" role="alert">{errorMessage}</div>
+            </template>
+            <template lwc:else>
+                <template lwc:if={hasRating}>
+                    <div class="slds-text-title slds-m-bottom_xx-small">Health Rating</div>
+                    <span class={badgeClass}>{healthRating}</span>
+                    <div class="slds-m-top_small">
+                        <div class="slds-text-title slds-m-bottom_xx-small">Last Evaluated</div>
+                        <template lwc:if={lastEvaluated}>
+                            <lightning-formatted-date-time value={lastEvaluated} year="numeric" month="short" day="2-digit" hour="2-digit" minute="2-digit"></lightning-formatted-date-time>
+                        </template>
+                        <template lwc:else>
+                            <span class="slds-text-color_weak">&mdash;</span>
+                        </template>
+                    </div>
+                </template>
+                <template lwc:else>
+                    <div class="slds-text-color_weak">No Health Rating has been evaluated for this account yet.</div>
+                </template>
+            </template>
+        </div>
+    </lightning-card>
+</template>
